@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>父母性别预测</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f5f5f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #86868b;
+            margin-bottom: 40px;
+        }
+
+        .button {
+            background: #007aff;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .button:hover {
+            background: #0056cc;
+            transform: translateY(-2px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            display: none;
+        }
+
+        .result-text {
+            font-size: 18px;
+            color: #1d1d1f;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f2f2f7;
+            border-radius: 12px;
+        }
+
+        .back-button {
+            background: #8e8e93;
+            color: white;
+        }
+
+        .back-button:hover {
+            background: #6d6d70;
+        }
+
+        .emoji {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 主界面 -->
+        <div id="main-screen">
+            <div class="emoji">👨‍👩‍👧‍👦</div>
+            <h1 class="title">父母性别预测</h1>
+            <p class="subtitle">你想预测谁的性别？</p>
+            
+            <button class="button" onclick="showResult('父亲', '男性', '👨')">
+                👨 父亲
+            </button>
+            <br>
+            <button class="button" onclick="showResult('母亲', '女性', '👩')">
+                👩 母亲
+            </button>
+        </div>
+
+        <!-- 结果界面 -->
+        <div id="result-screen" class="result">
+            <div id="result-emoji" class="emoji"></div>
+            <div id="result-text" class="result-text"></div>
+            <button class="button back-button" onclick="goBack()">
+                ← 返回
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showResult(who, gender, emoji) {
+            // 隐藏主界面
+            document.getElementById('main-screen').style.display = 'none';
+            
+            // 显示结果
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-text').textContent = `预计您${who}的性别是${gender}`;
+            document.getElementById('result-screen').style.display = 'block';
+        }
+
+        function goBack() {
+            // 显示主界面
+            document.getElementById('main-screen').style.display = 'block';
+            
+            // 隐藏结果界面
+            document.getElementById('result-screen').style.display = 'none';
+        }
+
+        // 添加一些动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.5s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
